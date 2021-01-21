@@ -13,7 +13,7 @@
 - **Description**: The name of the column used to identify the document. This should be unique for each document.
 - **Mandatory**: True
 #### URL
-- **Description**: The url to use to hook up the jdbc driver specified by DriverClassName
+- **Description**: The UTF-8 encoded url to use to hook up the jdbc driver specified by DriverClassName. Using an encoded url is useful if, for example, your url needs to contain equal to (=) signs. Since the equal to character is not allowed in configuration parameter values (it is a key character reserved for specifying parameter=value pairs), you can use %3D instead.
 - **Mandatory**: True
 #### Username
 - **Description**: The username to use to log into the database. If not provided, the reader will attempt to connect using only the URL.
