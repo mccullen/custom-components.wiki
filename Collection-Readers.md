@@ -1,5 +1,5 @@
 # icapa.cr.JdbcReader
-Reads in documents row by row from a SQL query. This should work with any SQL database that has a JDBC driver. Download the jar for the driver for your database and put in in CTAKES_HOME/lib and then specify the configuration parameters below to connect.
+Reads in documents row by row from a SQL query. This should work with any SQL database that has a JDBC driver. Download the jar for the driver for your database and put in in CTAKES_HOME/lib and then specify the configuration parameters below to connect. You will need to consult the documentation for your driver to figure out the DriverClassName and URL.
 ## Configuration Parameters
 ### SqlStatement
 - **Description**: The SQL statement to retrieve the documents
@@ -32,7 +32,10 @@ load ./resources/org/apache/ctakes/clinical/pipeline/DefaultFastPipeline.piper
 add org.apache.ctakes.core.cc.FileTreeXmiWriter OutputDirectory=C:/<path>
 </pre>
 ### Run Piper File
-Open a cmd prompt and cd to CTAKES_HOME. 
-* <pre>
-bin\runTeradata.bat -p U:/teradata.piper --key <umls-key> -l org/apache/ctakes/dictionary/lookup/fast/<dictionary>.xml
+In most cases, you can simply open a cmd prompt and cd to CTAKES_HOME and run the piper file like normal:
+<pre>
+bin\runPiperFile.bat -p <piperfile> --key <umls-key> -l org/apache/ctakes/dictionary/lookup/fast/<dictionary>.xml
 </pre>
+runPiperFile.bat is basically a wrapper over a java command that executes the cTAKES PiperFileRunner.
+
+However, if you are using Teradata with certain security settings such as LOGMECH=KRB5 with single company sign on, you may need to set certain -Djava.security arguments. I was able to find these arguments in the .ini file located in C:\Program Files\Teradata\Client\17.00\Teradata Studio nt-x8664. Then I created a new file in CTAKES_HOME/bin called "runTeradata.bat" and copied in contents of runPiperFile.bat and added all the -Djava.security arguments to the java command at the end of the file. You can view the example in the resources directory of this repository. Then you should be able to run using that file instead of runPiperFile.bat. 
