@@ -29,10 +29,10 @@ In this example, we use the [Default Clinical Pipeline](https://cwiki.apache.org
 <pre>
 reader icapa.cr.JdbcReader SqlStatement="SELECT * FROM ICAPA.NLP_TBI_Note ORDER BY NLP_TBI_Note_Id;" DocTextColName=NOTE DriverClassName="com.teradata.jdbc.TeraDriver" DocumentIdColumnName=NLP_TBI_Note_Id URL="jdbc:teradata://EDWP/CHARSET%3DUTF8,ENCRYPTDATA%3DON,TCP%3DKEEPALIVE,TMODE%3DANSI,LOGMECH%3DKRB5"
 load ./resources/org/apache/ctakes/clinical/pipeline/DefaultFastPipeline.piper
-add org.apache.ctakes.core.cc.FileTreeXmiWriter OutputDirectory=C:/path/to/output/file
+add org.apache.ctakes.core.cc.FileTreeXmiWriter OutputDirectory=C:/<path>
 </pre>
 ### Run Piper File
-To run the
-<pre>
+Open a cmd prompt and cd to CTAKES_HOME. 
+* <pre>
 bin\runTeradata.bat -p U:/teradata.piper --key <umls-key> -l org/apache/ctakes/dictionary/lookup/fast/<dictionary>.xml
 </pre>
