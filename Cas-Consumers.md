@@ -1,1 +1,3 @@
 # JdbcOntologyWriter
+
+## Configuration Parameters
