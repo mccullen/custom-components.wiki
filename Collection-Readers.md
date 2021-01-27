@@ -1,4 +1,5 @@
 # icapa.cr.JdbcReader
+Reads in documents row by row from a SQL query. This should work with any SQL database that has a JDBC driver. Download the jar for the driver for your database and put in in CTAKES_HOME/lib and then specify the configuration parameters below to connect.
 ## Configuration Parameters
 ### SqlStatement
 - **Description**: The SQL statement to retrieve the documents
@@ -22,7 +23,16 @@
 - **Description**: The password to use to log into the database. If not provided, the reader will attempt to connect using only the URL.
 - **Mandatory**: False
 
-## Example Piper File Line
+## Example for Teradata Database
+### Piper File
+In this example, we use the [Default Clinical Pipeline](https://cwiki.apache.org/confluence/display/CTAKES/Default+Clinical+Pipeline#:~:text=The%20Default%20Clinical%20Pipeline%20produces,for%20negation%2C%20uncertainty%20and%20subject.) with our JdbcReader and write the output using the FileTreeXmiWriter that comes packaged with cTAKES.
 <pre>
 reader icapa.cr.JdbcReader SqlStatement="SELECT * FROM ICAPA.NLP_TBI_Note ORDER BY NLP_TBI_Note_Id;" DocTextColName=NOTE DriverClassName="com.teradata.jdbc.TeraDriver" DocumentIdColumnName=NLP_TBI_Note_Id URL="jdbc:teradata://EDWP/CHARSET%3DUTF8,ENCRYPTDATA%3DON,TCP%3DKEEPALIVE,TMODE%3DANSI,LOGMECH%3DKRB5"
+load ./resources/org/apache/ctakes/clinical/pipeline/DefaultFastPipeline.piper
+add org.apache.ctakes.core.cc.FileTreeXmiWriter OutputDirectory=C:/path/to/output/file
+</pre>
+### Run Piper File
+To run the
+<pre>
+bin\runTeradata.bat -p U:/teradata.piper --key 08cde565-a6b0-4a50-8035-1a3d6ceb3835 -l org/apache/ctakes/dictionary/lookup/fast/icd.xml
 </pre>
