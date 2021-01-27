@@ -1,4 +1,4 @@
-## TeradataJdbcReader
+## icapa.cr.JdbcReader
 ### Configuration Parameters
 #### SqlStatement
 - **Description**: The SQL statement to retrieve the documents
@@ -7,7 +7,7 @@
 - **Description**: The name of the column that contains the text you want to analyze
 - **Mandatory**: True
 #### DriverClassName
-- **Description**: The full class name of the jdbc driver
+- **Description**: The full class name of the jdbc driver. Make sure that the driver is on the java CLASSPATH (I usually put it in CTAKES_HOME/lib)
 - **Mandatory**: True
 #### DocumentIdColumnName
 - **Description**: The name of the column used to identify the document. This should be unique for each document.
