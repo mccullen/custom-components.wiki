@@ -34,5 +34,5 @@ add org.apache.ctakes.core.cc.FileTreeXmiWriter OutputDirectory=C:/path/to/outpu
 ### Run Piper File
 To run the
 <pre>
-bin\runTeradata.bat -p U:/teradata.piper --key 08cde565-a6b0-4a50-8035-1a3d6ceb3835 -l org/apache/ctakes/dictionary/lookup/fast/icd.xml
+bin\runTeradata.bat -p U:/teradata.piper --key <umls-key> -l org/apache/ctakes/dictionary/lookup/fast/<dictionary>.xml
 </pre>
