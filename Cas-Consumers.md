@@ -1,7 +1,35 @@
 # JdbcOntologyWriter
 Writes IdentifiedAnnotations to a single flat table. If the table does not exist, it will be created. Otherwise, it will assume the correct schema and attempt to insert into it. The table will be created using the following statement:
 <pre>
-
+CREATE TABLE <Table> (
+      <DocumentIdColAndDatatype>,
+      identified_annotation_address INT,
+      ontology_concept_address INT,
+      begin_index INT,
+      end_index INT,
+      textsem VARCHAR(100),
+      refsem VARCHAR(100),
+      conditional_flag INT,
+      generic_flag INT,
+      disambiguated_flag INT,
+      umls_cui VARCHAR(100),
+      umls_tui VARCHAR(100),
+      true_text VARCHAR(100),
+      preferred_text VARCHAR(100),
+      code VARCHAR(100),
+      polarity INTEGER,
+      parts_of_speech VARCHAR(100),
+      coding_scheme VARCHAR(100),
+      score DECIMAL(5,2),
+      subject VARCHAR(100),
+      uncertainty INTEGER,
+      entity_type VARCHAR(100),
+      segment VARCHAR(100),
+      discovery_technique VARCHAR(100),
+      history_of INT,
+      oid VARCHAR(100),
+      oui VARCHAR(100), 
+      <CreateTableSuffix>);
 </pre>
 ## Configuration Parameters
 ### DriverClassName
