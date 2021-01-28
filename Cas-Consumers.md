@@ -29,7 +29,8 @@ CREATE TABLE &lt;Table&gt; (
       history_of INT,
       oid VARCHAR(100),
       oui VARCHAR(100), 
-      &lt;CreateTableSuffix&gt;);
+      &lt;CreateTableSuffix&gt;
+);
 </pre>
 ## Configuration Parameters
 ### DriverClassName
