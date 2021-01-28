@@ -31,6 +31,6 @@ Writes IdentifiedAnnotations to a single flat table. If the table does not exist
 - **Mandatory**: False
 - **Default Value**: True
 ### BatchSize
-- **Description**: The size of the batch for inserting into the Table. If this is set to 0 or 1, then batches will not be used. Each annotation will be inserted into the Table via an INSERT INTO statement
+- **Description**: The size of the batch for inserting into the Table. If this is set to 0 or 1, then batches will not be used. Each annotation will be inserted into the Table via an INSERT statement. If you do not use batches, then EACH of these INSERT statements will be sent across the network to the database independently, which is inefficient. But if you set BatchSize to 100, then 100 INSERT statements will be batched together and sent across the network at once. However, the risk with setting this too high is that the network payload (with 100 INSERT statements, for example) is greater. Also, there is a greater risk of something going wrong (an error being thrown, losing connection, etc.) and ruining the whole batch.
 - **Mandatory**: False
 - **Default Value**: 0
