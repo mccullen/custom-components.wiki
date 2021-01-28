@@ -32,6 +32,13 @@ CREATE TABLE &lt;Table&gt; (
       &lt;CreateTableSuffix&gt;
 );
 </pre>
+
+## Column Description
+### document_id
+The unique id for the document this annotation is a part of
+### identified_annotation_address
+The unique identifier for the IdentifiedAnnotation
+
 ## Configuration Parameters
 ### DriverClassName
 - **Description**: The full class name of the jdbc driver. Make sure that the driver is on the java CLASSPATH (I usually put it in CTAKES_HOME/lib)
