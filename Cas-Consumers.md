@@ -38,9 +38,36 @@ CREATE TABLE &lt;Table&gt; (
 
 ## Column Description
 ### document_id
-The unique id for the document this annotation is a part of
+- **Description**: The unique id for the document this annotation is a part of
+- **Type**: String
 ### identified_annotation_address
-The unique identifier for the IdentifiedAnnotation
+- **Description**: The unique identifier for the IdentifiedAnnotation
+- **Type**: 
+### ontology_concept_address
+### begin_index
+### end_index
+### textsem
+### refsem
+### conditional_flag
+### generic_flag
+### disambiguated_flag
+### umls_cui
+### umls_tui
+### true_text
+### preferred_text
+### code
+### polarity
+### parts_of_speech
+### coding_scheme
+### score
+### subject
+### uncertainty
+### entity_type
+### segment
+### discovery_technique
+### history_of
+### oid
+### oui
 
 ## Configuration Parameters
 ### DriverClassName
