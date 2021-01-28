@@ -1,5 +1,8 @@
 # JdbcOntologyWriter
-Default behavior will create the table if it doesn't exist. Otherwise, it will assume the correct schema and attempt to insert into it.
+Writes IdentifiedAnnotations to a single flat table. If the table does not exist, it will be created. Otherwise, it will assume the correct schema and attempt to insert into it. The table will be created using the following statement:
+<pre>
+
+</pre>
 ## Configuration Parameters
 ### DriverClassName
 - **Description**: The full class name of the jdbc driver. Make sure that the driver is on the java CLASSPATH (I usually put it in CTAKES_HOME/lib)
@@ -26,4 +29,8 @@ Default behavior will create the table if it doesn't exist. Otherwise, it will a
 ### KeepAll
 - **Description**: True if you want to keep ALL IdentifiedAnnotations, including those that do not have any associated OntologyConcepts. If an IdentifiedAnnotation does not have any OntologyConcepts, then NULL will be inserted for each of the OntologyConcept features. If set to false, only IdentifiedAnnotations with OntologyConcepts will be inserted into the annotation Table. 
 - **Mandatory**: False
-- **Default Value**: true
+- **Default Value**: True
+### BatchSize
+- **Description**: The size of the batch for inserting into the Table. If this is set to 0 or 1, then batches will not be used. Each annotation will be inserted into the Table via an INSERT INTO statement
+- **Mandatory**: False
+- **Default Value**: 0
