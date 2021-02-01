@@ -1,9 +1,8 @@
 Cas Consumers (or CCs) is the UIMA term for a java class that writes the output of your annotation pipeline somewhere. cTAKES comes with some default CCs such as the FileTreeXmiWriter, but this package includes some additional CCs:
-- [Ontology Writers](https://github.com/mccullen/custom-components/wiki/Cas-Consumers#ontology-writers)
-  - [Column Descriptions](#Column-Descriptions)
+- [Ontology Writers](#ontology-writers)
+  - [Column Descriptions](#column-descriptions)
   - [Ontology Cas Consumers](ontology-cas-consumers)
     - [Jdbc Ontology Writer](#icapaccjdbcontologywriter)
-- [KeepAll](#keepall)
 
 # Ontology Writers
 
@@ -99,7 +98,9 @@ Cas Consumers (or CCs) is the UIMA term for a java class that writes the output 
 - **Mandatory**: False
 - **Default Value**: ','
 ##### KeepAll
-TODO
+- **Description**: True if you want to keep ALL IdentifiedAnnotations, including those that do not have any associated OntologyConcepts. If an IdentifiedAnnotation does not have any OntologyConcepts, then NULL will be inserted for each of the OntologyConcept features. If set to false, only IdentifiedAnnotations with OntologyConcepts will be inserted into the annotation Table. 
+- **Mandatory**: False
+- **Default Value**: True
 ##### OutputFile
 - **Description**: The absolute file path to write the output to.
 - **Mandatory**: True
@@ -109,7 +110,7 @@ TODO
 ##### Delimiter
 TODO
 ##### KeepAll
-TODO
+See [here](#keepall)
 ##### Bucket
 - **Description**: The name of the bucket to write to
 - **Mandatory**: True
@@ -177,9 +178,7 @@ CREATE TABLE &lt;Table&gt; (
 - **Mandatory**: False
 - **Default Value**: "document_id VARCHAR(100)"
 ##### KeepAll
-- **Description**: True if you want to keep ALL IdentifiedAnnotations, including those that do not have any associated OntologyConcepts. If an IdentifiedAnnotation does not have any OntologyConcepts, then NULL will be inserted for each of the OntologyConcept features. If set to false, only IdentifiedAnnotations with OntologyConcepts will be inserted into the annotation Table. 
-- **Mandatory**: False
-- **Default Value**: True
+TODO
 ##### BatchSize
 - **Description**: The size of the batch for inserting into the Table. If this is set to 0 or 1, then batches will not be used. Each annotation will be inserted into the Table via an INSERT statement. If you do not use batches, then EACH of these INSERT statements will be sent across the network to the database independently, which is inefficient. But if you set BatchSize to 100, then 100 INSERT statements will be batched together and sent across the network at once. However, the risk with setting this too high is that the network payload (with 100 INSERT statements, for example) is greater. Also, there is a greater risk of something going wrong (an error being thrown, losing connection, etc.) and ruining the whole batch.
 - **Mandatory**: False
