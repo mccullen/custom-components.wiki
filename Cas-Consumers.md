@@ -47,11 +47,11 @@ CREATE TABLE &lt;Table&gt; (
 - **Description**: The unique identifier for the OntologyConcept. This should be unique for every row IF KeepAll=false. Otherwise, all the values EXCEPT for NULL should be unique. A NULL value is only possible IF KeepAll=false AND the IdentifiedAnnotation has an empty ontologyConceptArr.
 - **Type**: Int
 ### begin_index
-- **Description**:
-- **Type**: 
+- **Description**: The start position (character index) of the annotation as a character offset into the note text. For example, if the text of the annotation begins 30 characters into the note, than the begin_index will be 29 (you need to subtract 1 because the begin_index starts at 0, not at 1).
+- **Type**: Int
 ### end_index
-- **Description**:
-- **Type**: 
+- **Description**: The end position (character index) of the annotation as a character offset into the note text. For example, if the text of the annotation ends 40 characters into the note, than the end_index will be 39 (you need to subtract 1 because the end_index starts at 0, not at 1).
+- **Type**: Int
 ### textsem
 - **Description**:
 - **Type**: 
