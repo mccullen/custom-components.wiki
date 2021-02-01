@@ -2,7 +2,8 @@
 Reads in documents row by row from a SQL query. This should work with any SQL database that has a JDBC driver. Download the jar for the driver for your database and put in in CTAKES_HOME/lib and then specify the configuration parameters below to connect. You will need to consult the documentation for your driver to figure out the DriverClassName and URL.
 ## Configuration Parameters
 ### SqlStatement
-- **Description**: The SQL statement to retrieve the documents
+- **Description**: The UTF-8 encoded SQL statement to retrieve the documents. Using an encoded statement is useful if, for example, your query needs to contain equal to (=) signs. Since the equal to character is not allowed in configuration parameter values (it is a key character reserved for specifying parameter=value pairs), you can use %3D instead. For example, you could set SqlStatement="SELECT Document_Id, Text FROM DB.Documents WHERE DocumentId >%3D 200". This statement will select all documents with Document_Id >= 200.
+
 - **Mandatory**: True
 ### DocTextColName
 - **Description**: The name of the column that contains the text you want to analyze
