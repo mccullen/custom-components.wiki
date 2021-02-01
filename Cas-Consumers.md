@@ -68,10 +68,10 @@ CREATE TABLE &lt;Table&gt; (
 - **Description**: 
 - **Type**: 
 ### umls_cui
-- **Description**:
+- **Description**: 
 - **Type**: 
 ### umls_tui
-- **Description**:
+- **Description**: The UMLS [type unique identifier (TUI)](https://metamap.nlm.nih.gov/SemanticTypesAndGroups.shtml). 
 - **Type**: 
 ### true_text
 - **Description**:
