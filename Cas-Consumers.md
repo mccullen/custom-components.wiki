@@ -7,6 +7,7 @@ Cas Consumers (or CCs) is the UIMA term for a java class that writes the output 
     - [Jdbc Ontology Writer](#icapaccjdbcontologywriter)
 
 # Ontology Writers
+The ontology writers are a collection of CCs that write IdentifiedAnnotations and their OntologyConcepts (each IdentifiedAnnotation can have 0 or many OntologyConcepts) to a flat tabular structure. 
 
 ## Column Descriptions
 ### document_id
