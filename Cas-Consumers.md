@@ -68,31 +68,31 @@ CREATE TABLE &lt;Table&gt; (
 - **Description**: 
 - **Type**: 
 ### umls_cui
-- **Description**: 
-- **Type**: 
+- **Description**: The UMLS [concept unique identifier (CUI)](https://www.nlm.nih.gov/research/umls/new_users/online_learning/Meta_005.html)
+- **Type**: String
 ### umls_tui
 - **Description**: The UMLS [type unique identifier (TUI)](https://metamap.nlm.nih.gov/SemanticTypesAndGroups.shtml). 
-- **Type**: 
+- **Type**: String
 ### true_text
-- **Description**:
-- **Type**: 
+- **Description**: The text from the note highlighted by this annotation. In other words, the text from begin_index to end_index.
+- **Type**: String
 ### preferred_text
-- **Description**:
-- **Type**: 
+- **Description**: The [preferred term](https://www.nlm.nih.gov/research/umls/new_users/online_learning/Meta_004.html) for the annotation. This is ually the UMLS preferred name. Note that this will only be present IF the OntologyConcept is a UMLSConcept.
+- **Type**: String
 ### code
-- **Description**:
-- **Type**: 
+- **Description**: The code represented by the OntologyConcept. 
+- **Type**: String
 ### polarity
 - **Description**:
 - **Type**: 
 ### parts_of_speech
-- **Description**:
+- **Description**: A comma separated list of [part-of-speech tags](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html) present in the true_text.
 - **Type**: 
 ### coding_scheme
-- **Description**:
-- **Type**: 
+- **Description**: The coding scheme for the OntologyConcept. See the Abbreviation column in the [UMLS Metathesaurus Vocabulary Documentation](https://www.nlm.nih.gov/research/umls/sourcereleasedocs/index.html).
+- **Type**: String
 ### score
-- **Description**:
+- **Description**: The score quantifies word sense disambiguation: if this named entity is assigned multiple ontologyConcepts, the score represents how similar this sense is to surrounding senses (higher scores = more likely to be the correct sense).
 - **Type**: 
 ### subject
 - **Description**:
