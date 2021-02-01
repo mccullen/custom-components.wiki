@@ -65,8 +65,8 @@ CREATE TABLE &lt;Table&gt; (
 - **Description**: Whether the named entity or event is used in a generic way or some other way such as in the context of a person's history.
 - **Type**: Boolean
 ### disambiguated_flag
-- **Description**: 
-- **Type**: 
+- **Description**: Word Sense disambiguation: if this named entity is assigned multiple ontologyConcepts, then the OntologyConcept with disambiguated=true is the most likely sense.
+- **Type**: Boolean
 ### umls_cui
 - **Description**: The UMLS [concept unique identifier (CUI)](https://www.nlm.nih.gov/research/umls/new_users/online_learning/Meta_005.html)
 - **Type**: String
@@ -83,8 +83,8 @@ CREATE TABLE &lt;Table&gt; (
 - **Description**: The code represented by the OntologyConcept. 
 - **Type**: String
 ### polarity
-- **Description**:
-- **Type**: 
+- **Description**: The sentiment of the true_text. Negated=-1
+- **Type**: Int (-1|1)
 ### parts_of_speech
 - **Description**: A comma separated list of [part-of-speech tags](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html) present in the true_text.
 - **Type**: 
@@ -93,31 +93,31 @@ CREATE TABLE &lt;Table&gt; (
 - **Type**: String
 ### score
 - **Description**: The score quantifies word sense disambiguation: if this named entity is assigned multiple ontologyConcepts, the score represents how similar this sense is to surrounding senses (higher scores = more likely to be the correct sense).
-- **Type**: 
+- **Type**: Double
 ### subject
-- **Description**:
-- **Type**: 
+- **Description**: Determines who the entity or event refers to.
+- **Type**: String ("patient"|"other", etc.)
 ### uncertainty
-- **Description**:
-- **Type**: 
+- **Description**: Determines whether the event is uncertain. 1=uncertain. 
+- **Type**: Int
 ### entity_type
-- **Description**:
-- **Type**: 
+- **Description**: The type of named entity. This is determined by the typeID attribute of the IdentifiedAnnotation. If the ID could not be mapped to a known entity type, the value will simply be the typeId
+- **Type**: String ("unknown"|"drug"|"disorder"|"finding"|"procedure"|"anatomical site"|"clinical attribute"|"device"|"lab"|"phenomena")
 ### segment
 - **Description**:
 - **Type**: 
 ### discovery_technique
-- **Description**:
-- **Type**: 
+- **Description**: Specifies how the entity was discovered. This is determined by the discovertyTechniqueId attribute of the IdentifiedAnnotation. If the ID could not be mapped to a known discovery technique, the value will simply be the discoveryTechniqueId.
+- **Type**: String ("dict lookup"|"gold annotation")
 ### history_of
-- **Description**:
-- **Type**: 
+- **Description**: 
+- **Type**: Int
 ### oid
-- **Description**:
+- **Description**: 
 - **Type**: 
 ### oui
-- **Description**:
-- **Type**: 
+- **Description**: Holds the rxnorm unique identifier for a given drug mention.
+- **Type**: String
 
 ## Configuration Parameters
 ### DriverClassName
