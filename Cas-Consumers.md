@@ -90,6 +90,18 @@ Cas Consumers (or CCs) is the UIMA term for a java class that writes the output 
 - **Type**: String
 
 ## Ontology Cas Consumers
+### icapa.cc.LocalFileOntologyWriter
+#### Configuration Parameters
+##### Delimiter
+- **Description**: The single character delimiter to use to separate the column values. Note that this CAN be a UTF-16 encoded value, which is useful if you want to use a non-typeable character so it is unlikely that double quotes will be used to wrap your column value to account for when the delimiter is present in the column value. For example, if the true_text column value has a ',' in it (say your text is: hello, world) and that is also your delimiter, then the column value will be wrapped in double quotes (like "hello, world") so the comma in the true_text field is not mistaken as the delimiter. If you want to prevent this, you could use Delimiter=\u0001 to specify START OF HEADER (SOH) as your delimiter. 
+- **Mandatory**: False
+- **Default Value**: ','
+##### KeepAll
+TODO
+
+### icapa.cc.S3FileOntologyWriter
+#### Configuration Parameters
+
 ### icapa.cc.JdbcOntologyWriter
 Writes IdentifiedAnnotations to a single flat table. If the table does not exist, it will be created. Otherwise, it will assume the correct schema and attempt to insert into it. The table will be created using the following statement (note that the configuration parameters in displayed in angle brackets):
 <pre>
