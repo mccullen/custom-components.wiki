@@ -1,6 +1,6 @@
 Cas Consumers (or CCs) is the UIMA term for a java class that writes the output of your annotation pipeline somewhere. cTAKES comes with some default CCs such as the FileTreeXmiWriter, but this package includes some additional CCs:
 - [Ontology Writers](https://github.com/mccullen/custom-components/wiki/Cas-Consumers#ontology-writers)
-  - [Column Descriptions](https://github.com/mccullen/custom-components/wiki/Cas-Consumers#column-descriptions)
+  - [Column Descriptions](#Column Descriptions)
   - [Ontology Cas Consumers](https://github.com/mccullen/custom-components/wiki/Cas-Consumers#ontology-cas-consumers)
     - [JdbcOntologyWriter](https://github.com/mccullen/custom-components/wiki/Cas-Consumers#icapaccjdbcontologywriter)
 
