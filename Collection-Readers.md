@@ -7,12 +7,19 @@ Collection readers (or CRs) are java classes that read in the documents for the 
 # icapa.cr.DelimiterReader
 ## Configuration Parameters
 ### RowStart
-- **
+- **Description**: The row to start processing notes on. This value is inclusive and starts at 0. So if you leave it at the default value of 0, the reader will start reading in documents starting at the first row. 
+- **Mandatory**: False
+- **Default Value**: 0
 ### RowEnd
+- **Description**: The row to stop processing notes on. This value is inclusive and starts at 0. So, if you set this to 10, then that last document that will be processed will be the 11th document (add 1 since it starts at 0). If set to -1, then the reader will automatically process until there are no more lines left in the file.
+- **Mandatory**: False
+- **Default Value**: -1 (-1 means the reader will continue processing until there are no more lines left)
 ### NoteColumnName
 ### DocumentIdColumnName
 ### Delimiter
-[here](Cas-Consumers#delimiter)
+- **Description**: The single character delimiter used to separate values in the input file. Note that this can be a UTF-16 encoded unicode character. Just specify the UTF-16 hex. For example, if you want to use a character that you will not have to escape since it can't be typed, you could use Delimiter=\u0001 (start of heading (SOA)). 
+- **Mandatory**: False
+- **Default Value**: ','
 
 # icapa.cr.S3DelimiterReader
 ## Configuration Parameters
