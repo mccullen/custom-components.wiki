@@ -12,6 +12,7 @@ Collection readers (or CRs) are java classes that read in the documents for the 
 ### NoteColumnName
 ### DocumentIdColumnName
 ### Delimiter
+[here](Cas-Consumers#delimiter)
 
 # icapa.cr.S3DelimiterReader
 ## Configuration Parameters
