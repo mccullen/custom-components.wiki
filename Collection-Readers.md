@@ -29,6 +29,23 @@ Collection readers (or CRs) are java classes that read in the documents for the 
 
 # icapa.cr.S3DelimiterReader
 ## Configuration Parameters
+### RowStart
+See [here](#rowstart)
+### RowEnd
+See [here](#rowend)
+### NoteColumnName
+See [here](#notecolumnname)
+### DocumenIdColumnName
+See [here](#documentidcolumnname)
+### Delimiter
+See [here](#delimiter)
+### Bucket
+- **Description**: The S3 bucket where the input file resides
+- **Mandatory**: True
+### Key
+- **Description**: The key for the S3 bucket that specifies the input file
+- **Mandatory**: True
+
 
 # icapa.cr.JdbcReader
 Reads in documents row by row from a SQL query. This should work with any SQL database that has a JDBC driver. Download the jar for the driver for your database and put in in CTAKES_HOME/lib and then specify the configuration parameters below to connect. You will need to consult the documentation for your driver to figure out the DriverClassName and URL.
