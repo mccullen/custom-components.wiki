@@ -53,19 +53,19 @@ CREATE TABLE &lt;Table&gt; (
 - **Description**: The end position (character index) of the annotation as a character offset into the note text. For example, if the text of the annotation ends 40 characters into the note, than the end_index will be 39 (you need to subtract 1 because the end_index starts at 0, not at 1).
 - **Type**: Int
 ### textsem
-- **Description**:
-- **Type**: 
+- **Description**: The full (most derived) class name of the IdentifiedAnnotation. There are a few classes which extend IdentifiedAnnotation so textsem is the name of the most derived class for this annotation.
+- **Type**: String
 ### refsem
-- **Description**:
-- **Type**: 
+- **Description**: The full (most derived) class name of the OntologyConcept. There are a few classes which extend OntologyConcept (such as UMLSConcept) so refsem is the name of the most derived class for this annotation. This will be null if this row represents an IdentifiedAnnotation without any ontology concepts.
+- **Type**: String
 ### conditional_flag
-- **Description**:
-- **Type**: 
+- **Description**: Whether the relationship is conditional or hypothetical. For example, consider the following text from a clinical note: "If the patient's tumor returns, we can treat it with Oxaliplatin." This instantiates a manages/treats relation which should be marked as conditional=true, with the "if" marked as the cue.
+- **Type**: Boolean
 ### generic_flag
-- **Description**:
-- **Type**: 
+- **Description**: Whether the named entity or event is used in a generic way or some other way such as in the context of a person's history.
+- **Type**: Boolean
 ### disambiguated_flag
-- **Description**:
+- **Description**: 
 - **Type**: 
 ### umls_cui
 - **Description**:
