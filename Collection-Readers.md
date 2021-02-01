@@ -15,7 +15,13 @@ Collection readers (or CRs) are java classes that read in the documents for the 
 - **Mandatory**: False
 - **Default Value**: -1 (-1 means the reader will continue processing until there are no more lines left)
 ### NoteColumnName
+- **Description**: The name of the column that contains the notes to be processed.
+- **Mandatory**: False
+- **Default Value**: "note"
 ### DocumentIdColumnName
+- **Description**: The name of the column that contains the unique identifier for the document. The collection reader will use this 
+- **Mandatory**: False
+- **Default Value**: "documentId"
 ### Delimiter
 - **Description**: The single character delimiter used to separate values in the input file. Note that this can be a UTF-16 encoded unicode character. Just specify the UTF-16 hex. For example, if you want to use a character that you will not have to escape since it can't be typed, you could use Delimiter=\u0001 (start of heading (SOA)). 
 - **Mandatory**: False
