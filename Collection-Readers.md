@@ -1,8 +1,16 @@
 Collection readers (or CRs) are java classes that read in the documents for the annotation engines (AEs) to process.
-
-- [Delimiter Reader](#icapacrdelimiterreader)
-- [S3 Delimiter Reader](#icapacrs3delimiterreader)
+- [Delimiter Readers](#delimiterreaders)
+  - [Delimiter Reader](#icapacrdelimiterreader)
+  - [S3 Delimiter Reader](#icapacrs3delimiterreader)
 - [Jdbc Reader](#icapacrjdbcreader)
+
+# Delimiter Readers
+The delimiter readers are a collection of readers that read in documents that come in the form of a tabular structure. There should be a header row with at least two columns, one for the document's unique id and another for the text. A delimiter must be used to separate the values in each row. Double quotes should be used to wrap the column value when the delimiter is included in it. If you must do this and you also need double quotes within the field, you must escape the double quote with a backslash. Below is a very simple example of a comma delimited value file that contains the required headers (documentId and text) and a single document. Note that patientId is not required and will be ignored but will not cause any problems. Also note that it is necessary to wrap the .....TODO.....
+<pre>
+documentId,text,patientId
+1,"Aristotle said \"Gee, I LOVE philosophy\"",100
+2,hello world,101
+</pre>
 
 # icapa.cr.DelimiterReader
 ## Configuration Parameters
