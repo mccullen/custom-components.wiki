@@ -2,7 +2,7 @@ Cas Consumers (or CCs) is the UIMA term for a java class that writes the output 
 - [Ontology Writers](https://github.com/mccullen/custom-components/wiki/Cas-Consumers#ontology-writers)
   - [Column Descriptions](#Column-Descriptions)
   - [Ontology Cas Consumers](ontology-cas-consumers)
-    - [JdbcOntologyWriter](#icapaccjdbcontologywriter)
+    - [Jdbc Ontology Writer](#icapaccjdbcontologywriter)
 
 # Ontology Writers
 
