@@ -90,6 +90,7 @@ Cas Consumers (or CCs) is the UIMA term for a java class that writes the output 
 - **Type**: String
 
 ## Ontology Cas Consumers
+
 ### icapa.cc.LocalFileOntologyWriter
 #### Configuration Parameters
 ##### Delimiter
@@ -98,9 +99,23 @@ Cas Consumers (or CCs) is the UIMA term for a java class that writes the output 
 - **Default Value**: ','
 ##### KeepAll
 TODO
+##### OutputFile
+- **Description**: The absolute file path to write the output to.
+- **Mandatory**: True
 
 ### icapa.cc.S3FileOntologyWriter
 #### Configuration Parameters
+##### Delimiter
+TODO
+##### KeepAll
+TODO
+##### Bucket
+- **Description**: The name of the bucket to write to
+- **Mandatory**: True
+##### Key
+- **Description**: The name of the key within the bucket to write to.
+- **Mandatory**: True
+
 
 ### icapa.cc.JdbcOntologyWriter
 Writes IdentifiedAnnotations to a single flat table. If the table does not exist, it will be created. Otherwise, it will assume the correct schema and attempt to insert into it. The table will be created using the following statement (note that the configuration parameters in displayed in angle brackets):
