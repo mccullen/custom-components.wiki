@@ -5,28 +5,28 @@ Cas Consumers (or CCs) is the UIMA term for a java class that writes the output 
 # Ontology Writers
 
 ## Column Descriptions
-## document_id
+### document_id
 - **Description**: The unique id for the document this annotation is a part of
 - **Type**: String
-## identified_annotation_address
+### identified_annotation_address
 - **Description**: The unique identifier for the IdentifiedAnnotation. This is not necessarily unique for every row. If an IdentifiedAnnotation has more than one OntologyConcept in its ontologyConceptArr, then each element in that array will have a corresponding row with the same identified_annotation_address.
 - **Type**: Int
-## ontology_concept_address
+### ontology_concept_address
 - **Description**: The unique identifier for the OntologyConcept. This should be unique for every row IF KeepAll=false. Otherwise, all the values EXCEPT for NULL should be unique. A NULL value is only possible IF KeepAll=false AND the IdentifiedAnnotation has an empty ontologyConceptArr.
 - **Type**: Int
-## begin_index
+### begin_index
 - **Description**: The start position (character index) of the annotation as a character offset into the note text. For example, if the text of the annotation begins 30 characters into the note, than the begin_index will be 29 (you need to subtract 1 because the begin_index starts at 0, not at 1).
 - **Type**: Int
-## end_index
+### end_index
 - **Description**: The end position (character index) of the annotation as a character offset into the note text. For example, if the text of the annotation ends 40 characters into the note, than the end_index will be 39 (you need to subtract 1 because the end_index starts at 0, not at 1).
 - **Type**: Int
-## textsem
+### textsem
 - **Description**: The full (most derived) class name of the IdentifiedAnnotation. There are a few classes which extend IdentifiedAnnotation so textsem is the name of the most derived class for this annotation.
 - **Type**: String
-## refsem
+### refsem
 - **Description**: The full (most derived) class name of the OntologyConcept. There are a few classes which extend OntologyConcept (such as UMLSConcept) so refsem is the name of the most derived class for this annotation. This will be null if this row represents an IdentifiedAnnotation without any ontology concepts.
 - **Type**: String
-## conditional_flag
+### conditional_flag
 - **Description**: Whether the relationship is conditional or hypothetical. For example, consider the following text from a clinical note: "If the patient's tumor returns, we can treat it with Oxaliplatin." This instantiates a manages/treats relation which should be marked as conditional=true, with the "if" marked as the cue.
 - **Type**: Boolean
 ### generic_flag
