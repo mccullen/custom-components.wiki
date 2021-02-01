@@ -1,64 +1,32 @@
 Cas Consumers (or CCs) is the UIMA term for a java class that writes the output of your annotation pipeline somewhere. cTAKES comes with some default CCs such as the FileTreeXmiWriter, but this package includes some additional CCs:
+
 - [JdbcOntologyWriter](https://github.com/mccullen/custom-components/wiki/Cas-Consumers#icapaccjdbcontologywriter)
 
-# icapa.cc.JdbcOntologyWriter
-Writes IdentifiedAnnotations to a single flat table. If the table does not exist, it will be created. Otherwise, it will assume the correct schema and attempt to insert into it. The table will be created using the following statement (note that the configuration parameters in displayed in angle brackets):
-<pre>
-CREATE TABLE &lt;Table&gt; (
-      &lt;DocumentIdColAndDatatype&gt;,
-      identified_annotation_address INT,
-      ontology_concept_address INT,
-      begin_index INT,
-      end_index INT,
-      textsem VARCHAR(100),
-      refsem VARCHAR(100),
-      conditional_flag INT,
-      generic_flag INT,
-      disambiguated_flag INT,
-      umls_cui VARCHAR(100),
-      umls_tui VARCHAR(100),
-      true_text VARCHAR(100),
-      preferred_text VARCHAR(100),
-      code VARCHAR(100),
-      polarity INTEGER,
-      parts_of_speech VARCHAR(100),
-      coding_scheme VARCHAR(100),
-      score DECIMAL(5,2),
-      subject VARCHAR(100),
-      uncertainty INTEGER,
-      entity_type VARCHAR(100),
-      segment VARCHAR(100),
-      discovery_technique VARCHAR(100),
-      history_of INT,
-      oid VARCHAR(100),
-      oui VARCHAR(100), 
-      &lt;CreateTableSuffix&gt;
-);
-</pre>
+# Ontology Writers
 
-## Column Description
-### document_id
+## Column Descriptions
+## document_id
 - **Description**: The unique id for the document this annotation is a part of
 - **Type**: String
-### identified_annotation_address
+## identified_annotation_address
 - **Description**: The unique identifier for the IdentifiedAnnotation. This is not necessarily unique for every row. If an IdentifiedAnnotation has more than one OntologyConcept in its ontologyConceptArr, then each element in that array will have a corresponding row with the same identified_annotation_address.
 - **Type**: Int
-### ontology_concept_address
+## ontology_concept_address
 - **Description**: The unique identifier for the OntologyConcept. This should be unique for every row IF KeepAll=false. Otherwise, all the values EXCEPT for NULL should be unique. A NULL value is only possible IF KeepAll=false AND the IdentifiedAnnotation has an empty ontologyConceptArr.
 - **Type**: Int
-### begin_index
+## begin_index
 - **Description**: The start position (character index) of the annotation as a character offset into the note text. For example, if the text of the annotation begins 30 characters into the note, than the begin_index will be 29 (you need to subtract 1 because the begin_index starts at 0, not at 1).
 - **Type**: Int
-### end_index
+## end_index
 - **Description**: The end position (character index) of the annotation as a character offset into the note text. For example, if the text of the annotation ends 40 characters into the note, than the end_index will be 39 (you need to subtract 1 because the end_index starts at 0, not at 1).
 - **Type**: Int
-### textsem
+## textsem
 - **Description**: The full (most derived) class name of the IdentifiedAnnotation. There are a few classes which extend IdentifiedAnnotation so textsem is the name of the most derived class for this annotation.
 - **Type**: String
-### refsem
+## refsem
 - **Description**: The full (most derived) class name of the OntologyConcept. There are a few classes which extend OntologyConcept (such as UMLSConcept) so refsem is the name of the most derived class for this annotation. This will be null if this row represents an IdentifiedAnnotation without any ontology concepts.
 - **Type**: String
-### conditional_flag
+## conditional_flag
 - **Description**: Whether the relationship is conditional or hypothetical. For example, consider the following text from a clinical note: "If the patient's tumor returns, we can treat it with Oxaliplatin." This instantiates a manages/treats relation which should be marked as conditional=true, with the "if" marked as the cue.
 - **Type**: Boolean
 ### generic_flag
@@ -150,3 +118,40 @@ CREATE TABLE &lt;Table&gt; (
 - **Description**: The size of the batch for inserting into the Table. If this is set to 0 or 1, then batches will not be used. Each annotation will be inserted into the Table via an INSERT statement. If you do not use batches, then EACH of these INSERT statements will be sent across the network to the database independently, which is inefficient. But if you set BatchSize to 100, then 100 INSERT statements will be batched together and sent across the network at once. However, the risk with setting this too high is that the network payload (with 100 INSERT statements, for example) is greater. Also, there is a greater risk of something going wrong (an error being thrown, losing connection, etc.) and ruining the whole batch.
 - **Mandatory**: False
 - **Default Value**: 0
+
+# icapa.cc.JdbcOntologyWriter
+Writes IdentifiedAnnotations to a single flat table. If the table does not exist, it will be created. Otherwise, it will assume the correct schema and attempt to insert into it. The table will be created using the following statement (note that the configuration parameters in displayed in angle brackets):
+<pre>
+CREATE TABLE &lt;Table&gt; (
+      &lt;DocumentIdColAndDatatype&gt;,
+      identified_annotation_address INT,
+      ontology_concept_address INT,
+      begin_index INT,
+      end_index INT,
+      textsem VARCHAR(100),
+      refsem VARCHAR(100),
+      conditional_flag INT,
+      generic_flag INT,
+      disambiguated_flag INT,
+      umls_cui VARCHAR(100),
+      umls_tui VARCHAR(100),
+      true_text VARCHAR(100),
+      preferred_text VARCHAR(100),
+      code VARCHAR(100),
+      polarity INTEGER,
+      parts_of_speech VARCHAR(100),
+      coding_scheme VARCHAR(100),
+      score DECIMAL(5,2),
+      subject VARCHAR(100),
+      uncertainty INTEGER,
+      entity_type VARCHAR(100),
+      segment VARCHAR(100),
+      discovery_technique VARCHAR(100),
+      history_of INT,
+      oid VARCHAR(100),
+      oui VARCHAR(100), 
+      &lt;CreateTableSuffix&gt;
+);
+</pre>
+
+## Column Description
