@@ -119,7 +119,8 @@ Cas Consumers (or CCs) is the UIMA term for a java class that writes the output 
 - **Mandatory**: False
 - **Default Value**: 0
 
-# icapa.cc.JdbcOntologyWriter
+## Ontology Cas Consumers
+### icapa.cc.JdbcOntologyWriter
 Writes IdentifiedAnnotations to a single flat table. If the table does not exist, it will be created. Otherwise, it will assume the correct schema and attempt to insert into it. The table will be created using the following statement (note that the configuration parameters in displayed in angle brackets):
 <pre>
 CREATE TABLE &lt;Table&gt; (
@@ -153,5 +154,3 @@ CREATE TABLE &lt;Table&gt; (
       &lt;CreateTableSuffix&gt;
 );
 </pre>
-
-## Column Description
