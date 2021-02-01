@@ -110,11 +110,11 @@ CREATE TABLE &lt;Table&gt; (
 - **Description**: Specifies how the entity was discovered. This is determined by the discovertyTechniqueId attribute of the IdentifiedAnnotation. If the ID could not be mapped to a known discovery technique, the value will simply be the discoveryTechniqueId.
 - **Type**: String ("dict lookup"|"gold annotation")
 ### history_of
-- **Description**: 
-- **Type**: Int
+- **Description**: Determines whether the entity or event refers to the subject's history. If it referes to the subject's history, the value will be 1. Otherwise, it will be 0.
+- **Type**: Int (0|1)
 ### oid
-- **Description**: 
-- **Type**: 
+- **Description**: ???
+- **Type**: String
 ### oui
 - **Description**: Holds the rxnorm unique identifier for a given drug mention.
 - **Type**: String
