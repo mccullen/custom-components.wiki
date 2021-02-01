@@ -41,11 +41,11 @@ CREATE TABLE &lt;Table&gt; (
 - **Description**: The unique id for the document this annotation is a part of
 - **Type**: String
 ### identified_annotation_address
-- **Description**: The unique identifier for the IdentifiedAnnotation
-- **Type**: 
+- **Description**: The unique identifier for the IdentifiedAnnotation. This is not necessarily unique for every row. If an IdentifiedAnnotation has more than one OntologyConcept in its ontologyConceptArr, then each element in that array will have a corresponding row with the same identified_annotation_address.
+- **Type**: Int
 ### ontology_concept_address
-- **Description**:
-- **Type**: 
+- **Description**: The unique identifier for the OntologyConcept. This should be unique for every row IF KeepAll=false. Otherwise, all the values EXCEPT for NULL should be unique. A NULL value is only possible IF KeepAll=false AND the IdentifiedAnnotation has an empty ontologyConceptArr.
+- **Type**: Int
 ### begin_index
 - **Description**:
 - **Type**: 
