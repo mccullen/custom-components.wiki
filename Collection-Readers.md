@@ -1,3 +1,5 @@
+Collection readers (or CRs) are java classes that read in the documents for the annotation engines (AEs) to process.
+
 # icapa.cr.JdbcReader
 Reads in documents row by row from a SQL query. This should work with any SQL database that has a JDBC driver. Download the jar for the driver for your database and put in in CTAKES_HOME/lib and then specify the configuration parameters below to connect. You will need to consult the documentation for your driver to figure out the DriverClassName and URL.
 ## Configuration Parameters
