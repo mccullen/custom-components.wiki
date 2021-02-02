@@ -1,4 +1,5 @@
-
+* JdbcReader using Teradata Driver
+* JdbcWriter using Teradata Driver
 
 ## Example for Teradata Database
 ### Piper File
