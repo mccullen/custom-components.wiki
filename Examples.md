@@ -6,7 +6,7 @@ Below are some common use cases that demonstrate how to use the components in th
 # JdbcReader (Teradata) &#8594; Default Clinical Pipeline &#8594; XMI Files
 In this example, we read in documents using our JdbcReader, process them using the [Default Clinical Pipeline](https://cwiki.apache.org/confluence/display/CTAKES/Default+Clinical+Pipeline#:~:text=The%20Default%20Clinical%20Pipeline%20produces,for%20negation%2C%20uncertainty%20and%20subject.), and write the output to XMI files using the FileTreeXmiWriter that comes packaged with cTAKES. In short, this example simply replaces the ctakes FileTreeReader with our JdbcReader. So, rather than reading in documents from files in a folder, you are reading in documents from a SQL query. 
 ## Piper File
-First, you will need to define a [piper file](https://cwiki.apache.org/confluence/display/CTAKES/Piper+Files) to customize your pipeline. You will need to customize some of the configuration parameters to connect to your database. See [here](Collection-Readers/#IcapaCrJdbcReader)
+First, you will need to define a [piper file](https://cwiki.apache.org/confluence/display/CTAKES/Piper+Files) to customize your pipeline. You will need to customize some of the configuration parameters to connect to your database. See the [JdbcReader Documentation](Collection-Readers/#IcapaCrJdbcReader).
 ```
 reader icapa.cr.JdbcReader SqlStatement="SELECT NLP_TBI_Note_Id, NOTE FROM ICAPA.NLP_TBI_Note ORDER BY NLP_TBI_Note_Id;" DocTextColName=NOTE DriverClassName="com.teradata.jdbc.TeraDriver" DocumentIdColumnName=NLP_TBI_Note_Id URL="jdbc:teradata://EDWP/CHARSET%3DUTF8,ENCRYPTDATA%3DON,TCP%3DKEEPALIVE,TMODE%3DANSI,LOGMECH%3DKRB5"
 load ./resources/org/apache/ctakes/clinical/pipeline/DefaultFastPipeline.piper
