@@ -124,7 +124,7 @@ See [here](#keepall)
 
 ### icapa.cc.JdbcOntologyWriter
 Writes IdentifiedAnnotations to a single flat table. If the table does not exist, it will be created. Otherwise, it will assume the correct schema and attempt to insert into it. The table will be created using the following statement (note that the configuration parameters in displayed in angle brackets):
-<pre>
+```sql
 CREATE TABLE &lt;Table&gt; (
       &lt;DocumentIdColAndDatatype&gt;,
       identified_annotation_address INT,
@@ -155,7 +155,7 @@ CREATE TABLE &lt;Table&gt; (
       oui VARCHAR(100), 
       &lt;CreateTableSuffix&gt;
 );
-</pre>
+```
 
 #### Configuration Parameters
 ##### DriverClassName
