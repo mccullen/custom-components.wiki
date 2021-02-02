@@ -1,4 +1,4 @@
-* [JdbcReader (Teradata) -> Default Clinical Pipeline -> XMI Files](): Use the JdbcReader to read documents from Teradata, process them using the cTAKES default clinical pipeline, and output the results to XMI files using the cTAKES FileTreeXmiWriter.
+* [JdbcReader (Teradata) &#8594; Default Clinical Pipeline -> XMI Files](): Use the JdbcReader to read documents from Teradata, process them using the cTAKES default clinical pipeline, and output the results to XMI files using the cTAKES FileTreeXmiWriter.
 * [JdbcReader (Teradata)](): Use the 
 
 ## Example for Teradata Database
