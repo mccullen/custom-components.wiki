@@ -5,10 +5,12 @@ Collection readers (or CRs) are java classes that read in the documents for the 
 - [Jdbc Reader](#icapacrjdbcreader)
 
 # Delimiter Readers
-The delimiter readers are a collection of readers that read in documents that come in the form of a tabular structure. There should be a header row with at least two columns, one for the document's unique id and another for the text. A delimiter must be used to separate the values in each row. Double quotes should be used to wrap the column value when the delimiter is included in it. If you must do this and you also need double quotes within the field, you must escape the double quote with a backslash. Below is a very simple example of a comma delimited value file that contains the required headers (documentId and text) and a single document. Note that patientId is not required and will be ignored but will not cause any problems. Also note that it is necessary to wrap the text of document 1 in double quotes since the text contains the comma delimiter. This is NOT the case in document 2. The text of document 1 also contains double quotes and, since we had the need to wrap the text in double quotes as mentioned previously, the double quotes within the text need to be escaped with a backslash. This is to make it unambiguous to the parser that those particular double quotes are actually part of the text. 
+The delimiter readers are a collection of readers that read in documents that come in the form of a tabular structure. There should be a header row with at least two columns, one for the document's unique id and another for the text. A delimiter must be used to separate the values in each row. The parser follows the RFC 4180 standard. Double quotes should be used to wrap the column value when the delimiter is included in it. If you must do this and you also need double quotes within the field, you must escape the double quote with an additional double quote. 
+
+Below is a very simple example of a comma delimited value file that contains the required headers (documentId and text) and a single document. Note that patientId is not required and will be ignored but will not cause any problems. Also note that it is necessary to wrap the text of document 1 in double quotes since the text contains the comma delimiter. This is NOT the case in document 2. The text of document 1 also contains double quotes and, since we had the need to wrap the text in double quotes as mentioned previously, the double quotes within the text need to be escaped with an additional double quote. This is to make it unambiguous to the parser that those particular double quotes are actually part of the text. 
 <pre>
 documentId,text,patientId
-1,"Aristotle said \"Gee, I LOVE philosophy\"",100
+1,"Aristotle said ""Gee, I LOVE philosophy""",100
 2,hello world,101
 </pre>
 
