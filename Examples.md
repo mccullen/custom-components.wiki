@@ -10,7 +10,7 @@ In this example, we read in documents using our JdbcReader, process them using t
 You will need to download the [latest release](https://github.com/mccullen/custom-components/releases) and drop the .jar file in CTAKES_HOME/lib. This will allow you to use our custom components for ctakes.
 
 ## Piper File
-First, you will need to define a [piper file](https://cwiki.apache.org/confluence/display/CTAKES/Piper+Files) to customize your pipeline. You will need to customize some of the configuration parameters to connect to your database. See the [JdbcReader Documentation](Collection-Readers/#IcapaCrJdbcReader).
+You need to define a [piper file](https://cwiki.apache.org/confluence/display/CTAKES/Piper+Files) to customize your pipeline. You will need to customize some of the configuration parameters to connect to your database. See the [JdbcReader Documentation](Collection-Readers/#IcapaCrJdbcReader).
 ```
 reader icapa.cr.JdbcReader SqlStatement="SELECT NLP_TBI_Note_Id, NOTE FROM ICAPA.NLP_TBI_Note ORDER BY NLP_TBI_Note_Id;" DocTextColName=NOTE DriverClassName="com.teradata.jdbc.TeraDriver" DocumentIdColumnName=NLP_TBI_Note_Id URL="jdbc:teradata://EDWP/CHARSET%3DUTF8,ENCRYPTDATA%3DON,TCP%3DKEEPALIVE,TMODE%3DANSI,LOGMECH%3DKRB5"
 load ./resources/org/apache/ctakes/clinical/pipeline/DefaultFastPipeline.piper
