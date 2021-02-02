@@ -3,11 +3,11 @@
 ## Example for Teradata Database
 ### Piper File
 In this example, we use the [Default Clinical Pipeline](https://cwiki.apache.org/confluence/display/CTAKES/Default+Clinical+Pipeline#:~:text=The%20Default%20Clinical%20Pipeline%20produces,for%20negation%2C%20uncertainty%20and%20subject.) with our JdbcReader and write the output using the FileTreeXmiWriter that comes packaged with cTAKES.
-<pre>
+```
 reader icapa.cr.JdbcReader SqlStatement="SELECT * FROM ICAPA.NLP_TBI_Note ORDER BY NLP_TBI_Note_Id;" DocTextColName=NOTE DriverClassName="com.teradata.jdbc.TeraDriver" DocumentIdColumnName=NLP_TBI_Note_Id URL="jdbc:teradata://EDWP/CHARSET%3DUTF8,ENCRYPTDATA%3DON,TCP%3DKEEPALIVE,TMODE%3DANSI,LOGMECH%3DKRB5"
 load ./resources/org/apache/ctakes/clinical/pipeline/DefaultFastPipeline.piper
 add org.apache.ctakes.core.cc.FileTreeXmiWriter OutputDirectory=C:/<path>
-</pre>
+```
 ### Run Piper File
 In most cases, you can simply open a cmd prompt and cd to CTAKES_HOME and run the piper file like normal:
 <pre>
