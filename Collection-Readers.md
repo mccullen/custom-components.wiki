@@ -6,13 +6,13 @@ Collection readers (or CRs) are java classes that read in the documents for the 
 
 # Delimiter Readers
 The delimiter readers are a collection of readers that read in documents that come in the form of a tabular structure. There should be a header row with at least two columns, one for the document's unique id and another for the text. A delimiter must be used to separate the values in each row. Double quotes should be used to wrap the column value when the delimiter is included in it. If you must do this and you also need double quotes within the field, you must escape the double quote with a backslash. Below is a very simple example of a comma delimited value file that contains the required headers (documentId and text) and a single document. Note that patientId is not required and will be ignored but will not cause any problems. Also note that it is necessary to wrap the text of document 1 in double quotes since the text contains the comma delimiter. This is NOT the case in document 2. The text of document 1 also contains double quotes and, since we had the need to wrap the text in double quotes as mentioned previously, the double quotes within the text need to be escaped with a backslash. This is to make it unambiguous to the parser that those particular double quotes are actually part of the text. 
-
-**Important Note**: ENSURE that your text does not end with the backslash escape character, particularly in cases where you have had to wrap the text in double quotes so it could contain the delimiter. If the last character is the backslash escape character, then the parser will consider the following double quote as escaped (that is, part of the text) when in reality it is supposed to indicate the end of the text field. If you are using a common delimiter and will likely require escaping double quotes, then I recommend that you simply add a space to the end of the note to ensure you do not end with a backslash. 
 <pre>
 documentId,text,patientId
 1,"Aristotle said \"Gee, I LOVE philosophy\"",100
 2,hello world,101
 </pre>
+
+**Important Note**: ENSURE that your text does not end with the backslash escape character, particularly in cases where you have had to wrap the text in double quotes so it could contain the delimiter. If the last character is the backslash escape character, then the parser will consider the following double quote as escaped (that is, part of the text) when in reality it is supposed to indicate the end of the text field. If you are using a common delimiter and will likely require escaping double quotes, then I recommend that you simply add a space to the end of the note to ensure you do not end with a backslash. 
 
 # icapa.cr.DelimiterReader
 ## Configuration Parameters
