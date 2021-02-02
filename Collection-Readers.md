@@ -15,6 +15,7 @@ documentId,text,patientId
 **Important Note**: ENSURE that your text does not end with the backslash escape character, particularly in cases where you have had to wrap the text in double quotes so it could contain the delimiter. If the last character is the backslash escape character, then the parser will consider the following double quote as escaped (that is, part of the text) when in reality it is supposed to indicate the end of the text field. If you are using a common delimiter and will likely require escaping double quotes, then I recommend that you simply add a space to the end of the note to ensure you do not end with a backslash. 
 
 # icapa.cr.DelimiterReader
+The DelimiterReader will read in any file in your typical file system. For example, it can handle comma separated value (CSV) files, bar separated value (BSV) files, etc. that exist on a standard file system. 
 ## Configuration Parameters
 ### RowStart
 - **Description**: The row to start processing notes on. This value is inclusive and starts at 0. So if you leave it at the default value of 0, the reader will start reading in documents starting at the first row. 
@@ -38,6 +39,7 @@ documentId,text,patientId
 - **Default Value**: ','
 
 # icapa.cr.S3DelimiterReader
+The S3DelimiterReader functions the same as the regular [DelimiterReader](#DelimiterReader) but reads from a file in an S3 bucket rather than your typical hierarchical file system. Thus, rather than providing an InputFile, you must provide the Bucket and Key. 
 ## Configuration Parameters
 ### RowStart
 See [here](#rowstart)
