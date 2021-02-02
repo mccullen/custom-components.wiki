@@ -12,7 +12,7 @@ reader icapa.cr.JdbcReader BatchSize=100 SqlStatement="SELECT NLP_TBI_Note_Id, N
 load ./resources/org/apache/ctakes/clinical/pipeline/DefaultFastPipeline.piper
 add org.apache.ctakes.core.cc.FileTreeXmiWriter OutputDirectory=C:/<path>
 ```
-## Set up Jdbc Driver and Connection Configuration
+## Set up Jdbc Driver and Configure Database
 Different databases will provide their own JdbcDriver which conforms to the Jdbc standard. You will need to google for the driver for your specific database. This should come in the form of a .jar file, which you can simply drop in CTAKES_HOME/lib so it ends up on the java classpath. Consult the documentation for your driver and take note of the driver class name along with any other information necessary to connect to your database. The teradata driver is located [here](https://downloads.teradata.com/download/connectivity/jdbc-driver) and the documentation is [here](https://teradata-docs.s3.amazonaws.com/doc/connectivity/jdbc/reference/current/frameset.html). 
 
 **Important Note**: You must ensure that your database is configured to allow applications to connect to it. If you don't, you will get an error. Consult the documentation for your database. Alternatively, simply try to run it and, if you encounter an error, google for the solution like a true software engineer. 
