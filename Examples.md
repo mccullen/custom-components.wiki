@@ -28,7 +28,11 @@ bin\runPiperFile.bat -p <piperfile> --key <umls-key> -l org/apache/ctakes/dictio
 ```
 runPiperFile.bat is basically a wrapper over a java command that executes the cTAKES PiperFileRunner.
 
-However, if you are using Teradata with certain security settings such as LOGMECH=KRB5 with single company sign on, you may need to set certain -Djava.security arguments. I was able to find these arguments in the .ini file located in C:\Program Files\Teradata\Client\17.00\Teradata Studio nt-x8664. Then I created a new file in CTAKES_HOME/bin called "runTeradata.bat" and copied in contents of runPiperFile.bat and added all the -Djava.security arguments to the java command at the end of the file. You can view the example in the resources directory of this repository. Then you should be able to run using that file instead of runPiperFile.bat. 
+However, if you are using Teradata with certain security settings such as LOGMECH=KRB5 with single company sign on, you may need to set certain -Djava.security arguments. I was able to find these arguments in the .ini file located in 
+```
+C:\Program Files\Teradata\Client\17.00\Teradata Studio nt-x8664
+```
+Then I created a new file in CTAKES_HOME/bin called [runTeradata.bat](https://github.com/mccullen/custom-components/blob/master/src/main/resources/runTeradata.bat) and copied in contents of runPiperFile.bat and added all the -Djava.security arguments to the java command at the end of the file. Then you should be able to run using that file instead of runPiperFile.bat. 
 
 # JdbcReader (Teradata) &#8594; Default Clinical Pipeline &#8594; JdbcOntologyWriter (Teradata)
 This example is the same as [this one](#jdbcreader-teradata--default-clinical-pipeline--xmi-files) but replaces the ctakes FileTreeXmiWriter with our JdbcOntologyWriter. Thus, the only real difference is in the piper file definition.
