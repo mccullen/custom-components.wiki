@@ -8,7 +8,7 @@ In this example, we read in documents using our JdbcReader, process them using t
 ## Piper File
 First, you will need to define a [piper file](https://cwiki.apache.org/confluence/display/CTAKES/Piper+Files) to customize your pipeline. You will need to customize some of the configuration parameters to connect to your database. See the [JdbcReader Documentation](Collection-Readers/#IcapaCrJdbcReader).
 ```
-reader icapa.cr.JdbcReader SqlStatement="SELECT NLP_TBI_Note_Id, NOTE FROM ICAPA.NLP_TBI_Note ORDER BY NLP_TBI_Note_Id;" DocTextColName=NOTE DriverClassName="com.teradata.jdbc.TeraDriver" DocumentIdColumnName=NLP_TBI_Note_Id URL="jdbc:teradata://EDWP/CHARSET%3DUTF8,ENCRYPTDATA%3DON,TCP%3DKEEPALIVE,TMODE%3DANSI,LOGMECH%3DKRB5"
+reader icapa.cr.JdbcReader BatchSize=100 SqlStatement="SELECT NLP_TBI_Note_Id, NOTE FROM ICAPA.NLP_TBI_Note ORDER BY NLP_TBI_Note_Id;" DocTextColName=NOTE DriverClassName="com.teradata.jdbc.TeraDriver" DocumentIdColumnName=NLP_TBI_Note_Id URL="jdbc:teradata://EDWP/CHARSET%3DUTF8,ENCRYPTDATA%3DON,TCP%3DKEEPALIVE,TMODE%3DANSI,LOGMECH%3DKRB5"
 load ./resources/org/apache/ctakes/clinical/pipeline/DefaultFastPipeline.piper
 add org.apache.ctakes.core.cc.FileTreeXmiWriter OutputDirectory=C:/<path>
 ```
