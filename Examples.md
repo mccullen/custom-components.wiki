@@ -12,11 +12,16 @@ reader icapa.cr.JdbcReader BatchSize=100 SqlStatement="SELECT NLP_TBI_Note_Id, N
 load ./resources/org/apache/ctakes/clinical/pipeline/DefaultFastPipeline.piper
 add org.apache.ctakes.core.cc.FileTreeXmiWriter OutputDirectory=C:/<path>
 ```
+## Set up Jdbc Driver and Connection Configuration
+Different databases will provide their own JdbcDriver which conforms to the Jdbc standard. You will need to google for the driver for your specific database. This should come in the form of a .jar file, which you can simply drop in CTAKES_HOME/lib so it ends up on the java classpath. Consult the documentation for your driver and take note of the driver class name along with any other information necessary to connect to your database. The teradata driver is located [here](https://downloads.teradata.com/download/connectivity/jdbc-driver) and the documentation is [here](https://teradata-docs.s3.amazonaws.com/doc/connectivity/jdbc/reference/current/frameset.html). 
+
+**Important Note**: You must ensure that your database is configured to allow applications to connect to it. If you don't, you will get an error. Consult the documentation for your database. Alternatively, simply try to run it and, if you encounter an error, google for the solution like a true software engineer. 
+
 ## Run Piper File
 In most cases, you can simply open a cmd prompt and cd to CTAKES_HOME and run the piper file like normal:
-<pre>
+```
 bin\runPiperFile.bat -p <piperfile> --key <umls-key> -l org/apache/ctakes/dictionary/lookup/fast/<dictionary>.xml
-</pre>
+```
 runPiperFile.bat is basically a wrapper over a java command that executes the cTAKES PiperFileRunner.
 
 However, if you are using Teradata with certain security settings such as LOGMECH=KRB5 with single company sign on, you may need to set certain -Djava.security arguments. I was able to find these arguments in the .ini file located in C:\Program Files\Teradata\Client\17.00\Teradata Studio nt-x8664. Then I created a new file in CTAKES_HOME/bin called "runTeradata.bat" and copied in contents of runPiperFile.bat and added all the -Djava.security arguments to the java command at the end of the file. You can view the example in the resources directory of this repository. Then you should be able to run using that file instead of runPiperFile.bat. 
