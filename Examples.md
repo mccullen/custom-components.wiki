@@ -1,6 +1,6 @@
 Below are some common use cases that demonstrate how to use the components in this package (CRs, AEs, and CCs) to construct an NLP pipeline. Each pipeline begins with a CR that reads the documents and a series of AEs to annotate them and CCs to write the output somewhere. 
 
-* [JdbcReader (Teradata) &#8594; Default Clinical Pipeline &#8594; XMI Files](#JdbcReader-Teradata--Default Clinical Pipeline--XMI Files): Use the JdbcReader to read documents from Teradata, process them using AEs from the cTAKES default clinical pipeline, and output the results to XMI files using the cTAKES FileTreeXmiWriter.
+* [JdbcReader (Teradata) &#8594; Default Clinical Pipeline &#8594; XMI Files](#jdbcreader-teradata--default-clinical-pipeline--xmi-files): Use the JdbcReader to read documents from Teradata, process them using AEs from the cTAKES default clinical pipeline, and output the results to XMI files using the cTAKES FileTreeXmiWriter.
 * [JdbcReader (Teradata) &#8594; Default Clinical Pipeline &#8594; JdbcOntologyWriter (Teradata)](#JdbcReader (Teradata) &#8594; Default Clinical Pipeline &#8594; JdbcOntologyWriter (Teradata)): Use the JdbcReader to read documents from Teradata, process them using AEs from the default clinical pipeline, and write the output to a table in Teradata using the JdbcWriter.
 
 # JdbcReader (Teradata) &#8594; Default Clinical Pipeline &#8594; XMI Files
