@@ -32,7 +32,7 @@ However, if you are using Teradata with certain security settings such as LOGMEC
 ```
 C:\Program Files\Teradata\Client\17.00\Teradata Studio nt-x8664
 ```
-Then I created a new file in CTAKES_HOME/bin called [runTeradata.bat](https://github.com/mccullen/custom-components/blob/master/src/main/resources/runTeradata.bat) and copied in contents of runPiperFile.bat and added all the -Djava.security arguments to the java command at the end of the file. Then you should be able to run using that file instead of runPiperFile.bat. 
+Then I created a new file in CTAKES_HOME/bin called [runTeradata.bat](https://github.com/mccullen/custom-components/blob/master/reference/piper-files/teradata.piper) and copied in contents of runPiperFile.bat and added all the -Djava.security arguments to the java command at the end of the file. Then you should be able to run using that file instead of runPiperFile.bat. 
 
 # JdbcReader (Teradata) &#8594; Default Clinical Pipeline &#8594; JdbcOntologyWriter (Teradata)
 This example is the same as [this one](#jdbcreader-teradata--default-clinical-pipeline--xmi-files) but replaces the ctakes FileTreeXmiWriter with our JdbcOntologyWriter. Thus, the only real difference is in the piper file definition.
