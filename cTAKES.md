@@ -12,7 +12,6 @@ All these terms will be described in more detail later in the document. However,
   - **Cas Consumer (CC)**: 
 - **UIMA Pipeline**: 
 - **Pipeline**: 
-![](images/project-structure.png)
 # A Very Simple Example
 In this example, we will walk through the full process of creating an NLP pipeline using UIMA and cTAKES. We will define our own UIMA components and make use of existing ones provided by cTAKES. 
 ## Setup
@@ -21,8 +20,9 @@ In this example, we will walk through the full process of creating an NLP pipeli
 * Open intellij and create a "Maven" project and choose "1.8 java version '1.8.0_261'" as the Project SDK. 
 * Name the project something simple like 'simple-example'
 * You should now see a project hierarchy with a Maven pom.xml file that we can use to load in cTAKES, UIMA, and other dependencies. 
-
+![](images/project-structure.png)
 ## 
+
 
 # Components
 ## Collection Readers (CRs)
