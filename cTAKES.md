@@ -1,16 +1,14 @@
 # Terms and Abbreviations
 All these terms will be described in more detail later in the document. However, it is useful to define them upfront since they are used so frequently throughout the online documentation that it is basically a prerequisite and often assumed that you know what it means beforehand. 
 - **Natural Language Processing (NLP)**: 
-- **Unstructured Information Management Architecture (UIMA)**: A general purpose java framework (set of tools and libraries) for NLP. "Unstructured Information" refers to data that does not conform to a tabular structure. An example of structured information would be a patient. You could represent a patients in a table by having each row represent a particular patient and each column represent his or her attributes (age, ethnicity, gender, etc.). An example of unstructured information would be things that do not nicely fit into this format such as text documents, video, and audio. "Management Architecture" refers to the design strategy used to read, process, and write unstructured information using UIMA **components**. 
-- **Cas**: 
+- **Unstructured Information Management Architecture (UIMA)**: A general purpose java framework (set of tools and libraries) for NLP. "Unstructured Information" refers to data that does not conform to a tabular structure. An example of structured information would be a patient. You could represent a patients in a table by having each row represent a particular patient and each column represent his or her attributes (age, ethnicity, gender, etc.). An example of unstructured information would be things that do not nicely fit into this format such as text documents, video, and audio. Since it is usually text that we are analyzing, sometimes this unstructured information is just referred to as "documents" or, more properly, the **subject of analysis** (SOFA). "Management Architecture" refers to the design strategy used to read, process, and write unstructured information using **UIMA components** (see below). 
+- **Cas**: A java class that serves as a container for storing UIMA types
 - **Jcas**: 
 - **UIMA Component**: A component 
   - **Collection Reader (CR)**: 
   - **Analysis Engine (AE)**: 
   - **Cas Consumer (CC)**: 
 - **UIMA Pipeline**: 
-
-
 - **Pipeline**: 
 
 # Components
