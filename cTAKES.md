@@ -16,6 +16,12 @@ All these terms will be described in more detail later in the document. However,
 # A Very Simple Example
 In this example, we will walk through the full process of creating an NLP pipeline using UIMA and cTAKES. We will define our own UIMA components and make use of existing ones provided by cTAKES. 
 ## Setup
+* Download the community version of intellij [here](https://www.jetbrains.com/idea/download/#section=windows). We will use this as our IDE.
+* Download java 8 [here](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html). I've had issues using newer versions of Java with cTAKES so use them at your own risk. I also used this for your JAVA_HOME. 
+* Open intellij and create a "Maven" project and choose "1.8 java version '1.8.0_261'" as the Project SDK. 
+* Name the project something simple like 'simple-example'
+* You should now see a project hierarchy with a Maven pom.xml file that we can use to load in cTAKES, UIMA, and other dependencies. 
+
 ## 
 
 # Components
