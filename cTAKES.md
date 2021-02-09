@@ -12,7 +12,7 @@ All these terms will be described in more detail later in the document. However,
   - **Cas Consumer (CC)**: 
 - **UIMA Pipeline**: 
 - **Pipeline**: 
-
+![](images/project-structure.png)
 # A Very Simple Example
 In this example, we will walk through the full process of creating an NLP pipeline using UIMA and cTAKES. We will define our own UIMA components and make use of existing ones provided by cTAKES. 
 ## Setup
