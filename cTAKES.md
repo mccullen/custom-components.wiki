@@ -78,9 +78,13 @@ The patient says they took 325 mg aspirin for knee pain.
 Now let's create a Main.java class to serve as your entry point into the program.
 **Note**: You must have set the classpath in intellij to the rest of cTAKES in order for you to be able to run
 this from intellij, as mentioned above. 
-- right-click on src/main/java -> New -> Java class and call it "Main"
+- right-click on src/main/java -> New -> package and call it "tutorial"
+- right-click on the tutorial package -> New -> Java class and call it "Main"
 - Copy the following content:
+
 ```java
+package tutorial;
+
 import org.apache.ctakes.core.config.ConfigParameterConstants;
 import org.apache.ctakes.core.pipeline.PipelineBuilder;
 import org.apache.ctakes.core.pipeline.PiperFileReader;
@@ -111,6 +115,7 @@ public class Main {
     }
 }
 ```
+
 Now you should be able to right-click your Main.java file and select "Run" or "Debug" if you want to step through it. This will run the default clinical pipeline
 on your notes right from intellij using the notes from INPUT_DIR and writing the output to OUTPUT_DIR. 
 
@@ -224,7 +229,7 @@ MANY AEs and CCs.
 CRs, AEs, and CCs are **UIMA components** that define our NLP pipeline. They are implemented as java classes and you will understand them more
 concretely later when we implement our own. But for now it is sufficient to understand that, for each document, a data structure
 (also implemented as a java class) called the **Common Analysis Structure (CAS)** is passed down through the pipeline. 
-It starts out empty and then the CR sets the document text and then it gets populated **UIMA types** (also java classes) 
+It starts out empty and then the CR sets the document text and then it gets populated with **UIMA types** (also java classes) 
 by the components. Thus, the order of your pipeline matters because components later in the pipeline can go into the CAS 
 and analyze the types that were put into it by previous components. In psuedocode, the process looks something like this:
 ```
@@ -240,10 +245,118 @@ while the CR says there are still documents to process:
 it would be inefficient to create a separate one for each document. You shouldn't have to worry about this though since it is handled by
 the **UIMA Framework**.
 
-So, 
+So, in our case, The FileTreeReader CR sets the document text in the CAS, the subsequent AEs add types to it, and the FileTreeXmiWriter CC serializes the
+CAS to an XMI string and writes it to a file. So the XMI file above represents the state of the CAS after the note has been fully processed by
+the UIMA components in the default clinical pipeline.
 
-So, the pipeline began with the FileTreeReader CR reading in documents from our input directory. The CR is primarely responsible for:
-1. 
+By examining the XMI, we can see the types that were added to the CAS. Each tag represents one of the types defined in the cTAKES 
+**type system** (the type system is part of the UIMA framework and cTAKES simply is one implementation of it), which you can find in
+```
+CTAKES_HOME\resources\org\apache\ctakes\typesystem\types\TypeSystem.xml
+```
+Each type added to the CAS MUST be in this file. This file defines the types and the corresponding java classes are in one of the cTAKES
+jars. You can usually just google the name of the java class representing the type to find a definition of it and its attributes. If not,
+you can look in the TypeSystem.xml file or you may need to dig through the source code. A few notes about the type system:
+- ALL types implement [**FeatureStructure**](https://uima.apache.org/d/uimaj-current/apidocs/org/apache/uima/cas/FeatureStructure.html), 
+including [**TOP**](https://uima.apache.org/d/uimaj-current/apidocs/org/apache/uima/jcas/cas/TOP.html), which all types in (at least in cTAKES) extend. 
+The important thing to understand is that all types are FeatureStructures. 
+- Generally, all properties of a type are one of the following:
+  - a primitive such as an Integer, Float, or String
+  - a FeatureStructure
+  - an [FSArray](https://uima.apache.org/d/uimaj-current/apidocs/org/apache/uima/jcas/cas/FSArray.html) of one of the above
+
+Let's look at the tag with xmi:id 294 in our example. The xmi:id is the unique **address** for a particular annotation type in the CAS. 
+```
+<textsem:MedicationMention xmi:id="294" sofa="1" begin="34" end="41" id="0" ontologyConceptArr="256 226 276 246 266 236" typeID="1" discoveryTechnique="1" confidence="0.0" polarity="1" uncertainty="0" conditional="false" generic="false" subject="patient" historyOf="0"/>
+```
+This particular tag represents a MedicationMention type. The MedicationMention inherits attributes from other types such as IdentifiedAnnotation.
+begin and end specify the begin and end index (34 and 41 respectively) of the annotation. So, if you go into the text file and extract the 
+text between characters 34 and 41 (inclusive with the first character starting at 0), then you will get the string "aspirin", which is indeed a
+medication mention. The other attributes tell us that the mention's subject is the patient and it is not used generically or in relation to 
+the patient's history. 
+
+You can refer to the TypeSystem.xml file for information on the other attributes, but it is worth going over 
+ontologyConceptArr since this is not generally explained well. The MedicationMention inherits this property from IdentifiedAnnotation. In TypeSystem.xml,
+it looks like this
+```
+<featureDescription>
+  <name>ontologyConceptArr</name>
+  <description/>
+  <rangeTypeName>uima.cas.FSArray</rangeTypeName>
+  <elementType>org.apache.ctakes.typesystem.type.refsem.OntologyConcept</elementType>
+</featureDescription>
+```
+Generally, the rangeTypeName is a primitave type like an int or a String, which is simple enough. But here it is an FSArray of the OntologyConcept 
+FeatureStructure (recall all types are FeatureStructures). In the XMI, you will see that the ontologyConceptArr contains a space separated list of
+numbers. These numbers are the xmi:id **address** of the corresponding OntologyConcept that occurs later in the file. 
+
+Also, notice how there is cas:Sofa element. While most tags represent a type from the type system, some do not, including this one. In UIMA, SOFA
+stands for **Subject of Analysis**. In our case, the SOFA is the text document. There is an attribute on this element called the sofaString, which
+contains the document text, probably set by the CR.
+
+You might be wondering what you do now with this XMI file. Well, you should be able to gain some knowledge of it now that you understand the
+basics of how to read it. Also, you can develop other applications to parse it out for a more user-friendly experience. UIMA actually has
+such an application called the annotation viewer. Here is how you do that:
+- Download the latest official release of UIMA [here](https://uima.apache.org/downloads.cgi)
+- Open a command prompt and execute bin/annotationViewer.bat
+- For the InputDirectory, browse to the directory where the XMI file is located
+- For the TypeSystem, browse to the TypeSystem.xml file for cTAKES
+- Click "View"
+- Double click the XMI file you want to view
+
+Now you should see the text with all the annotations highlighted. You can select "Deselect All" and then check only "MedicationMention" to view the mention
+we've been looking at. You will see "aspirin" highlighted in the text. Click that and you will see its attributes apprear in the annotations tree on the right.
+It will look something like this
+![](images/annotation-viewer.png)
+
+So now you should have a pretty good understanding of an NLP pipeline in UIMA. In short, a CR reads documents in and sets the document text on the CAS
+and the subsequent AEs add types to it and the CC serializes it somewhere. 
+
+## Create a CR
+Now we will add our own custom CR to the pipeline rather than use one provided by cTAKES. Let's create a CR that reads in documents from a 
+single file where each document is a line in the file. 
+
+We will start by creating a new file called CRMain.java in the same manner as before. Copy this into that file:
+
+```java
+package tutorial;
+
+import org.apache.ctakes.core.config.ConfigParameterConstants;
+import org.apache.ctakes.core.pipeline.PipelineBuilder;
+import org.apache.ctakes.core.pipeline.PiperFileReader;
+
+public class CRMain {
+    public static final String PIPER_FILE = "C:/path/to/piper/file";
+    public static final String OUTPUT_DIR = "C:/path/to/output/dir";
+    public static final String UMLS_KEY = "<umls-key>";
+
+    public static void main(String[] args) throws Exception {
+        PiperFileReader piperReader = new PiperFileReader();
+        PipelineBuilder builder = piperReader.getBuilder();
+
+        // Set the CLI parameters
+        builder.set("umlsKey", UMLS_KEY);
+        builder.set(ConfigParameterConstants.PARAM_PIPER, PIPER_FILE);
+
+        // Add the default CC
+        builder.writeXMIs(OUTPUT_DIR);
+
+        // Load the piper file line by line
+        piperReader.loadPipelineFile(PIPER_FILE);
+
+        builder.run();
+    }
+}
+```
+
+Note that we remove the INPUT_DIR and the portion of the code that added the CR. We will be defining our own CR and setting its
+parameters within the piper file instead. Let's do that now. We will use our own CR as the reader, load the default clinical
+pipeline piper file. And then specify the FileXmiWriter 
+
+```
+
+```
+
 
 # Components
 ## Collection Readers (CRs)
