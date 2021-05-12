@@ -45,5 +45,3 @@ add icapa.cc.JdbcOntologyWriter BatchSize=100 Table="ICAPA.NLP_TBI_Annotation" K
 ```
 
 After you have done that, the steps to [set up the jdbc driver and configure the database](#Set-up-Jdbc-Driver-and-Configure-Database) and [run the  piper file](#run-piper-file) are the same as in the previous example. Make sure you have [downloaded the latest release](#Download-the-Release) and put it in CTAKES_HOME/lib!
-
-test
