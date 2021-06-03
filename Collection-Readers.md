@@ -3,6 +3,7 @@ Collection readers (or CRs) are java classes that read in the documents for the 
   - [Delimiter Reader](#icapacrdelimiterreader)
   - [S3 Delimiter Reader](#icapacrs3delimiterreader)
 - [Jdbc Reader](#icapacrjdbcreader)
+- [Stress Test Reader](#icapacrstresstestreader)
 
 # Delimiter Readers
 The delimiter readers are a collection of readers that read in documents that come in the form of a tabular structure. There should be a header row with at least two columns, one for the document's unique id and another for the text. A delimiter must be used to separate the values in each row. The parser follows the RFC 4180 standard. Double quotes should be used to wrap the column value when the delimiter is included in it. If you must do this and you also need double quotes within the field, you must escape the double quote with an additional double quote. 
@@ -84,3 +85,14 @@ Reads in documents row by row from a SQL query. This should work with any SQL da
 ### Password
 - **Description**: The password to use to log into the database. If not provided, the reader will attempt to connect using only the URL.
 - **Mandatory**: False
+
+# icapa.cr.StressTestReader
+Creates documents on the fly to stress test an application. Used for performance testing. 
+## Configuration Parameters
+### NDocuments
+- **Description**: The number of documents to read
+- **Mandatory**: True
+### Text
+- **Description**: The text of the documents
+- **Mandatory**: False
+- **Default Value**: "Abstract:Cereblon (CRBN), a substrate receptor of the E3 ubiquitin ligase complex CRL4CRBN, is the target of theimmunomodulatory drugs lenalidomide and pomalidomide. Recently, it was demonstrated that binding of thesedrugs to CRBN promotes the ubiquitination and subsequent degradation of two common substrates, transcriptionfactors Aiolos and Ikaros. Here we report that the pleiotropic pathway modifier CC-122, a new chemical entitytermed pleiotropic pathway modifier binds CRBN and promotes degradation of Aiolos and Ikaros in diffuse largeB-cell lymphoma (DLBCL) and T cells in vitro, in vivo and in patients, resulting in both cell autonomous as well asimmunostimulatory effects. In DLBCL cell lines, CC-122-induced degradation or shRNA mediated knockdown ofAiolos and Ikaros correlates with increased transcription of interferon stimulated genes (ISGs) independent ofinterferon production and/or secretion and results in apoptosis in both ABC and GCB-DLBCL cell lines. Ourresults provide mechanistic insight into the cell of origin independent anti-lymphoma activity of CC-122, in contrastto the ABC subtype selective activity of lenalidomide."
