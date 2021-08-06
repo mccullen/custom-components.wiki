@@ -4,6 +4,7 @@ Collection readers (or CRs) are java classes that read in the documents for the 
   - [S3 Delimiter Reader](#icapacrs3delimiterreader)
 - [Jdbc Reader](#icapacrjdbcreader)
 - [Stress Test Reader](#icapacrstresstestreader)
+- [S3 Bucket Reader](#icapacrs3bucketreader)
 
 # Delimiter Readers
 The delimiter readers are a collection of readers that read in documents that come in the form of a tabular structure. There should be a header row with at least two columns, one for the document's unique id and another for the text. A delimiter must be used to separate the values in each row. The parser follows the RFC 4180 standard. Double quotes should be used to wrap the column value when the delimiter is included in it. If you must do this and you also need double quotes within the field, you must escape the double quote with an additional double quote. 
@@ -96,3 +97,16 @@ Creates documents on the fly to stress test an application. Used for performance
 - **Description**: The text of the documents
 - **Mandatory**: False
 - **Default Value**: "Abstract:Cereblon (CRBN), a substrate receptor of the E3 ubiquitin ligase complex CRL4CRBN, is the target of theimmunomodulatory drugs lenalidomide and pomalidomide. Recently, it was demonstrated that binding of thesedrugs to CRBN promotes the ubiquitination and subsequent degradation of two common substrates, transcriptionfactors Aiolos and Ikaros. Here we report that the pleiotropic pathway modifier CC-122, a new chemical entitytermed pleiotropic pathway modifier binds CRBN and promotes degradation of Aiolos and Ikaros in diffuse largeB-cell lymphoma (DLBCL) and T cells in vitro, in vivo and in patients, resulting in both cell autonomous as well asimmunostimulatory effects. In DLBCL cell lines, CC-122-induced degradation or shRNA mediated knockdown ofAiolos and Ikaros correlates with increased transcription of interferon stimulated genes (ISGs) independent ofinterferon production and/or secretion and results in apoptosis in both ABC and GCB-DLBCL cell lines. Ourresults provide mechanistic insight into the cell of origin independent anti-lymphoma activity of CC-122, in contrastto the ABC subtype selective activity of lenalidomide."
+
+# icapa.cr.S3BucketReader
+Reads in objects (presumably text documents) given the name of an S3 bucket. This assumes you are running this from an AWS machine with
+access to S3 storage. The document text will be set to the full content of the object and a document id annotation will be added. The
+document id will be the object's key.
+## Configuration Parameters
+### Bucket
+- **Description**: The bucket that contains all the objects (note files) to read from. 
+- **Mandatory**: True
+### Prefix
+- **Description**: The prefix of the object keys to include. For example, if you only wish to include objects that have a key
+beginning with the prefix "/photos", then you would set this to "/photos". If not provided, all objects within the bucket will be included.
+- **Mandatory**: False
