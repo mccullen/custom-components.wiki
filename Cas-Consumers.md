@@ -107,6 +107,11 @@ The ontology writers are a collection of CCs that write IdentifiedAnnotations an
 ##### OutputFile
 - **Description**: The absolute file path to write the output to.
 - **Mandatory**: True
+##### Append
+- **Description**: If the OutputFile exists and this is set to true, results will be appended to the already existing file. Otherwise, 
+the file will be overridden.
+- **Mandatory**: False
+- **Default Value**: True
 
 ### icapa.cc.S3FileOntologyWriter
 #### Configuration Parameters
