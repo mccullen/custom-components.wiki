@@ -19,6 +19,10 @@ documentId,text,patientId
 # icapa.cr.DelimiterReader
 The DelimiterReader will read in any file in your typical file system. For example, it can handle comma separated value (CSV) files, bar separated value (BSV) files, etc. that exist on a standard file system. 
 ## Configuration Parameters
+### InputFile
+- **Description**: Path to the input delimiter separated (csv, bsv, etc.) input file. Path can be relative or absolute.
+- **Mandatory**: False
+- **Default Value**: *
 ### RowStart
 - **Description**: The row to start processing notes on. This value is inclusive and starts at 0. So if you leave it at the default value of 0, the reader will start reading in documents starting at the first row. 
 - **Mandatory**: False
